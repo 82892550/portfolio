@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>اله حاسبة</title>
+        <style>
+            .container{
+                background-color: white;
+                width: 400px;
+                height: 400px;
+                margin-top: 100px;
+                margin-bottom:auto ;
+                margin-left:550px;
+                margin-right: 200px;
+            } 
+            #display{
+                background-color:ghostwhite;
+                color: black;
+                text-align: right;
+                width: 390px;
+                height: 60px;
+                margin-top: 0px;
+                font-size:large;
+                margin-bottom: auto;
+                margin-left:4px;
+                margin-right:200px;
+                }
+                #id1{
+                    background-color:cornflowerblue;
+                    color: black;
+                    width: 130px;
+                    height: 60px;
+                    margin-right: 0px;
+                }
+                #id2{
+                    background-color:deeppink;
+                    color: black;
+                    width: 130px;
+                    height: 60px;
+                    margin-right: 0px;
+                }   
+                #id3{
+                    background-color:deeppink;
+                    color: black;
+                    width: 130px;
+                    height: 60px;
+                    margin-right: 0px;
+                }  
+              
+                #id4{
+                    background-color:cornflowerblue;
+                    color: black;
+                    width: 96px;
+                    height: 60px;
+                    margin-right: 0px;
+                }  
+                #id5{
+                    background-color:cornflowerblue;
+                    color: black;
+                    width: 96px;
+                    height: 60px;
+                    margin-right: 0px;
+                }  
+                #id6{
+                    background-color:cornflowerblue;
+                    color: black;
+                    width: 96px;
+                    height: 60px;
+                    margin-right: 0px;
+                }  
+                #id7{
+                    background-color:cornflowerblue;
+                    color: black;
+                    width: 96px;
+                    height: 60px;
+                    margin-right: 0px;
+                }  
+                #id9{
+                    background-color:cornflowerblue;
+                    color: black;
+                    width: 96px;
+                    height: 60px;
+                    margin-right: 0px;
+                }   
+                #id11{
+                    background-color:cornflowerblue;
+                    color: black;
+                    width: 96px;
+                    height: 60px;
+                    margin-right: 0px;
+                } 
+
+                #id15{
+                    background-color:cornflowerblue;
+                    color: black;
+                    width: 96px;
+                    height: 60px;
+                    margin-right: 0px;
+                }
+                #id19{
+                    background-color:cornflowerblue;
+                    color: black;
+                    width: 96px;
+                    height: 60px;
+                    margin-right: 0px;
+                }
+                #id20{
+                    background-color:cornflowerblue;
+                    color: black;
+                    width: 96px;
+                    height: 60px;
+                    margin-right: 0px;
+                }
+                #id{
+                    background-color:cadetblue;
+                    color: black;
+                    width: 96px;
+                    height: 60px;
+                    margin-right: 0px;
+                }              
+                #id23{
+                    background-color:darkturquoise;
+                    color: black;
+                    width: 96px;
+                    height: 60px;
+                    margin-right: 0px;
+                }
+    </style>
+
+    </head>
+    <body>
+        <div class="container"> 
+            <div class="display" id="display" >0</div>            
+                <button  id="id1"onclick="number('%')">%</button>
+                <button  id="id2"onclick="clearDisplay()">CE</button>
+                <button  id="id3"onclick="clearDisplay()">C</button>
+                
+                <button id="id4" onclick="number('1/')">1/x</button>
+                <button id="id5"onclick="number('**2')">x<sup>2</sup></button>
+                <button  id="id6"onclick="sqrt('√')"><sup>2</sup>√x</button>
+                <button id="id7"onclick="number('/')">÷</button>
+                <button id="id" value='7'onclick="number('7')">7</button>
+                <button id="id"value='8'onclick="number('8')">8</button>
+                <button id="id"value='9'onclick="number('9')">9</button>
+                <button id="id11"onclick="number('*')">x</button>
+                <button id="id" value='4'onclick="number('4')">4</button>
+                <button id="id" value='5'onclick="number('5')">5</button>
+                <button id="id" value='6'onclick="number('6')">6</button>
+                <button id="id15"onclick="number('-')">-</button>
+                <button id="id"value='1'onclick="number('1')">1</button>
+                <button id="id"value='2'onclick="number('2')">2</button>
+                <button id="id"value='3'onclick="number('3')">3</button>
+                <button id="id19"onclick="number('+')">+</button>
+                <button id="id20"onclick="number('-')">+/-</button>
+                <button id="id" value='0'onclick="number(0)">0</button>
+                <button  id="id"onclick="number('.')">.</button>
+                <button id="id23"onclick="calculate()">=</button>
+        </div>
+        <script>
+  
+            function number(value) {
+                const display = document.getElementById('display');
+                if (display.textContent === '0') {
+                    display.textContent = value;
+                } else {
+                    display.textContent += value;
+                
+                }
+                }  
+            function clearDisplay() {
+                    document.getElementById('display').textContent = '0';
+                }
+                    
+            function calculate() {
+                const display = document.getElementById('display');
+                try {
+                
+                    let expression = display.textContent
+                        .replace(/×/g, '*')
+                        .replace(/÷/g, '/');
+                    display.textContent = eval(expression);
+                } 
+                catch (e) {
+                    display.textContent = 'false';
+                }
+            }        
+        
+
+
+        </script>
+    </body>
+</html>
